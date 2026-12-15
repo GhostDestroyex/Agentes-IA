@@ -1,0 +1,21 @@
+Licencia de los documentos
+==========================
+
+Los documentos de esta guía (ficheros Markdown, diagramas e imágenes) se
+publican bajo la licencia Creative Commons Atribución 4.0 Internacional
+(CC BY 4.0).
+
+Puedes copiar, redistribuir, adaptar y usar el contenido para cualquier fin,
+también comercial, siempre que reconozcas la autoría, enlaces a la licencia
+e indiques si has hecho cambios.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
+Resumen: https://creativecommons.org/licenses/by/4.0/deed.es
+
+El código fuente (la carpeta `labs/` y los fragmentos de código incluidos en los
+documentos) se publica bajo la licencia MIT: ver
+LICENSE-CODE.
+
+Las marcas y nombres de productos citados pertenecen a sus respectivos
+propietarios. Esta guía no está afiliada a Microsoft, OpenAI, Anthropic,
+Google ni a ningún otro fabricante mencionado.

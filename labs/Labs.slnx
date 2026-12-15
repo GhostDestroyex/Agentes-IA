@@ -1,0 +1,74 @@
+<Solution>
+  <Folder Name="/00-lanzador/">
+    <Project Path="00-lanzador/Lab00.Lanzador.csproj" />
+  </Folder>
+  <Folder Name="/03-middleware/">
+    <Project Path="03-middleware/Lab03.Middleware.csproj" />
+  </Folder>
+  <Folder Name="/03-proveedores/">
+    <Project Path="03-proveedores/Lab03.Proveedores.csproj" />
+  </Folder>
+  <Folder Name="/04-herramientas-alojadas/">
+    <Project Path="04-herramientas-alojadas/Lab04.HerramientasAlojadas.csproj" />
+  </Folder>
+  <Folder Name="/04-herramientas-aprobacion/">
+    <Project Path="04-herramientas-aprobacion/Lab04.HerramientasAprobacion.csproj" />
+  </Folder>
+  <Folder Name="/05-sesiones/">
+    <Project Path="05-sesiones/Lab05.Sesiones.csproj" />
+  </Folder>
+  <Folder Name="/06-compactacion/">
+    <Project Path="06-compactacion/Lab06.Compactacion.csproj" />
+  </Folder>
+  <Folder Name="/06-memoria/">
+    <Project Path="06-memoria/Lab06.Memoria.csproj" />
+  </Folder>
+  <Folder Name="/07-rag/">
+    <Project Path="07-rag/Lab07.Rag.csproj" />
+  </Folder>
+  <Folder Name="/08-mcp-cliente/">
+    <Project Path="08-mcp-cliente/Lab08.McpCliente.csproj" />
+  </Folder>
+  <Folder Name="/08-mcp-servidor/">
+    <Project Path="08-mcp-servidor/Lab08.McpServidor.csproj" />
+  </Folder>
+  <Folder Name="/09-harness-skills/">
+    <Project Path="09-harness-skills/Lab09.HarnessSkills.csproj" />
+  </Folder>
+  <Folder Name="/10-patrones-orquestacion/">
+    <Project Path="10-patrones-orquestacion/Lab10.PatronesOrquestacion.csproj" />
+  </Folder>
+  <Folder Name="/10-workflow-grafo/">
+    <Project Path="10-workflow-grafo/Lab10.WorkflowGrafo.csproj" />
+  </Folder>
+  <Folder Name="/11-durable/">
+    <Project Path="11-durable/Lab11.Durable.csproj" />
+  </Folder>
+  <Folder Name="/12-a2a-cliente/">
+    <Project Path="12-a2a-cliente/Lab12.A2ACliente.csproj" />
+  </Folder>
+  <Folder Name="/12-a2a-servidor/">
+    <Project Path="12-a2a-servidor/Lab12.A2AServidor.csproj" />
+  </Folder>
+  <Folder Name="/13-agui-blazor/">
+    <Project Path="13-agui-blazor/Lab13.AguiBlazor.csproj" />
+  </Folder>
+  <Folder Name="/15-observabilidad/">
+    <Project Path="15-observabilidad/Lab15.Observabilidad.csproj" />
+  </Folder>
+  <Folder Name="/16-evaluacion/">
+    <Project Path="16-evaluacion/Lab16.Evaluacion.csproj" />
+  </Folder>
+  <Folder Name="/17-prompt-injection/">
+    <Project Path="17-prompt-injection/Lab17.PromptInjection.csproj" />
+  </Folder>
+  <Folder Name="/18-rendimiento-costes/">
+    <Project Path="18-rendimiento-costes/Lab18.RendimientoCostes.csproj" />
+  </Folder>
+  <Folder Name="/19-migracion-sk/">
+    <Project Path="19-migracion-sk/Lab19.MigracionSk.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/Labs.Shared/Labs.Shared.csproj" />
+  </Folder>
+</Solution>

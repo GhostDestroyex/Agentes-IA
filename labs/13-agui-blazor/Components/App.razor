@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <title>Casa Kilovatio · Asistente</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+        main { max-width: 760px; margin: 0 auto; padding: 1.5rem; }
+        h1 { font-size: 1.3rem; }
+        .mensajes { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+        .burbuja { padding: .6rem .9rem; border-radius: .7rem; max-width: 85%; white-space: pre-wrap; }
+        .usuario { align-self: flex-end; background: #2f5bd3; color: #fff; }
+        .asistente { align-self: flex-start; background: #fff; border: 1px solid #dde1e8; }
+        .herramienta { align-self: flex-start; font-size: .85rem; color: #4a5468; background: #eef1f6; border-radius: .5rem; padding: .35rem .7rem; }
+        .aprobacion { align-self: stretch; background: #fff7e0; border: 1px solid #e8c76a; border-radius: .7rem; padding: .7rem .9rem; }
+        .aprobacion button { margin-right: .5rem; }
+        form { display: flex; gap: .5rem; }
+        input { flex: 1; padding: .6rem; border: 1px solid #c5cad3; border-radius: .5rem; font-size: 1rem; }
+        button { padding: .5rem .9rem; border: 0; border-radius: .5rem; background: #2f5bd3; color: #fff; cursor: pointer; }
+        button.secundario { background: #8a93a3; }
+        button:disabled { opacity: .5; cursor: default; }
+        .error { color: #b3261e; }
+    </style>
+    <ImportMap />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

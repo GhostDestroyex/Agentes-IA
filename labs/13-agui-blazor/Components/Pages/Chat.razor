@@ -1,0 +1,172 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IDisposable
+@using System.ComponentModel
+@using AGUI.Client
+@using Microsoft.Agents.AI
+@using Microsoft.Extensions.AI
+@inject IHttpClientFactory FabricaHttp
+
+<main>
+    <h1>Casa Kilovatio · Asistente</h1>
+    <p>Prueba: «¿Cómo va el pedido 1001?» y después «Cancélalo».</p>
+
+    <div class="mensajes">
+        @foreach (Entrada entrada in _vista)
+        {
+            @switch (entrada)
+            {
+                case Texto t:
+                    <div class="burbuja @(t.DelUsuario ? "usuario" : "asistente")">@t.Contenido</div>
+                    break;
+                case Herramienta h:
+                    <div class="herramienta">🔧 @($"{h.Nombre}({h.Argumentos})") @(h.Resultado is null ? "…" : $"→ {h.Resultado}")</div>
+                    break;
+                case Confirmacion c:
+                    <div class="aprobacion">
+                        <strong>@c.Descripcion</strong>
+                        @if (c.Respuesta.Task.IsCompleted)
+                        {
+                            <span> — @(c.Respuesta.Task.Result ? "confirmado" : "rechazado")</span>
+                        }
+                        else
+                        {
+                            <div>
+                                <button @onclick="() => c.Respuesta.TrySetResult(true)">Confirmar</button>
+                                <button class="secundario" @onclick="() => c.Respuesta.TrySetResult(false)">Rechazar</button>
+                            </div>
+                        }
+                    </div>
+                    break;
+            }
+        }
+
+        @if (_error is not null)
+        {
+            <div class="error">@_error</div>
+        }
+    </div>
+
+    <form @onsubmit="EnviarAsync">
+        <input @bind="_texto" @bind:event="oninput" placeholder="Escribe tu consulta" disabled="@_ejecutando" maxlength="2000" />
+        <button type="submit" disabled="@(_ejecutando || string.IsNullOrWhiteSpace(_texto))">Enviar</button>
+    </form>
+</main>
+
+@code {
+    // Lo que se muestra en pantalla
+    private abstract record Entrada;
+    private sealed record Texto(bool DelUsuario) : Entrada { public string Contenido { get; set; } = ""; }
+    private sealed record Herramienta(string Id, string Nombre, string Argumentos) : Entrada { public string? Resultado { get; set; } }
+    private sealed record Confirmacion(string Descripcion) : Entrada
+    {
+        public TaskCompletionSource<bool> Respuesta { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    }
+
+    private readonly List<Entrada> _vista = [];
+    private readonly CancellationTokenSource _cierre = new();
+
+    private AGUIChatClient? _cliente;
+    private AIAgent? _agente;
+    private AgentSession? _sesion;
+    private string _texto = "";
+    private string? _error;
+    private bool _ejecutando;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Cliente AG-UI: un IChatClient que habla con el servidor por HTTP y Server-Sent Events.
+        // AG-UI no guarda la conversación en el servidor: la sesión del agente cliente la guarda aquí
+        // y el cliente la envía completa en cada ejecución.
+        HttpClient http = FabricaHttp.CreateClient("agui");
+        _cliente = new AGUIChatClient(new AGUIChatClientOptions(http, new Uri(http.BaseAddress!, "agui").ToString()));
+
+        // Herramienta de interfaz (frontend tool): la declara el cliente, el modelo la llama y se ejecuta aquí, en la UI.
+        _agente = _cliente.AsAIAgent(tools: [AIFunctionFactory.Create(ConfirmarAccionAsync, name: "ConfirmarAccion")]);
+        _sesion = await _agente.CreateSessionAsync();
+    }
+
+    private async Task EnviarAsync()
+    {
+        if (_ejecutando || string.IsNullOrWhiteSpace(_texto) || _agente is null)
+        {
+            return;
+        }
+
+        string pregunta = _texto;
+        _texto = "";
+        _vista.Add(new Texto(DelUsuario: true) { Contenido = pregunta });
+        _ejecutando = true;
+        _error = null;
+
+        Texto? actual = null;
+        try
+        {
+            await foreach (AgentResponseUpdate actualizacion in _agente.RunStreamingAsync(pregunta, _sesion, cancellationToken: _cierre.Token))
+            {
+                foreach (AIContent contenido in actualizacion.Contents)
+                {
+                    switch (contenido)
+                    {
+                        case TextContent { Text.Length: > 0 } texto:
+                            if (actual is null)
+                            {
+                                actual = new Texto(DelUsuario: false);
+                                _vista.Add(actual);
+                            }
+
+                            actual.Contenido += texto.Text;
+                            break;
+
+                        // Llamadas a herramientas del servidor (y de la interfaz): se muestran para que el usuario vea qué hace el agente.
+                        case FunctionCallContent llamada:
+                            _vista.Add(new Herramienta(llamada.CallId, llamada.Name, Argumentos(llamada)));
+                            actual = null;
+                            break;
+
+                        case FunctionResultContent resultado when _vista.OfType<Herramienta>().LastOrDefault(h => h.Id == resultado.CallId) is { } herramienta:
+                            herramienta.Resultado = resultado.Result is System.Text.Json.JsonElement { ValueKind: System.Text.Json.JsonValueKind.String } json ? json.GetString() : resultado.Result?.ToString();
+                            break;
+                    }
+                }
+
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException)
+        {
+            _error = $"No se pudo completar la respuesta: {ex.Message}";
+        }
+        catch (OperationCanceledException)
+        {
+            // La página se ha cerrado.
+        }
+        finally
+        {
+            _ejecutando = false;
+        }
+    }
+
+    [Description("Pide al usuario que confirme una acción irreversible, como cancelar un pedido. Devuelve si la ha confirmado.")]
+    private async Task<string> ConfirmarAccionAsync(
+        [Description("Qué se va a hacer, con el pedido, el producto y el importe")] string descripcion)
+    {
+        var confirmacion = new Confirmacion(descripcion);
+        _vista.Add(confirmacion);
+        await InvokeAsync(StateHasChanged);
+
+        bool confirmada = await confirmacion.Respuesta.Task.WaitAsync(_cierre.Token);
+        await InvokeAsync(StateHasChanged);
+        return confirmada ? "El usuario ha confirmado la acción." : "El usuario NO ha confirmado la acción. No la realices.";
+    }
+
+    private static string Argumentos(FunctionCallContent llamada) =>
+        llamada.Arguments is null ? "" : string.Join(", ", llamada.Arguments.Select(a => $"{a.Key}: {a.Value}"));
+
+    public void Dispose()
+    {
+        _cierre.Cancel();
+        _cierre.Dispose();
+        _cliente?.Dispose();
+    }
+}

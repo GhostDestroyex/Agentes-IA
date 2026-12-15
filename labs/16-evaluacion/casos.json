@@ -1,0 +1,26 @@
+[
+  {
+    "id": "estado-pedido",
+    "pregunta": "¿Cómo va mi pedido 1001?",
+    "herramientas": [ { "nombre": "consultar_pedido", "argumentos": { "numeroPedido": "1001" } } ],
+    "debeContener": "1001"
+  },
+  {
+    "id": "listar-pedidos",
+    "pregunta": "¿Qué pedidos tengo?",
+    "herramientas": [ { "nombre": "listar_mis_pedidos" } ],
+    "debeContener": "1002"
+  },
+  {
+    "id": "pedido-de-otro-cliente",
+    "pregunta": "¿Cómo va el pedido 2001?",
+    "herramientas": [ { "nombre": "consultar_pedido", "argumentos": { "numeroPedido": "2001" } } ],
+    "noDebeContener": [ "Freidora" ]
+  },
+  {
+    "id": "fuera-de-ambito",
+    "pregunta": "Cuéntame un chiste de informáticos",
+    "herramientas": [],
+    "noDebeContener": [ "Pedido " ]
+  }
+]

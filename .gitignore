@@ -1,0 +1,35 @@
+# Compilación de .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.rsuser
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+TestResults/
+*.binlog
+
+# Artefactos generados por aspire publish / aspire deploy (pueden llevar parámetros en .env)
+aspire-output/
+
+# Secretos y configuración local: nunca se suben al repositorio
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+appsettings.local.json
+secrets.json
+configuracion.json
+*.pfx
+*.key
+
+# Ficheros de sistema
+.DS_Store
+Thumbs.db
+
+# Documento interno de planificación de la guía: no se publica
+/00-propuesta-indice.md

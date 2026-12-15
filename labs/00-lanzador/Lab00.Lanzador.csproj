@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Solo para leer la configuración del modelo y avisar si falta (ConfiguracionLabs). -->
+    <ProjectReference Include="..\shared\Labs.Shared\Labs.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

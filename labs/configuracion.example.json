@@ -1,0 +1,15 @@
+{
+  "Modelo": {
+    "Proveedor": "OpenAI",
+    "Modelo": "nombre-del-modelo",
+    "ApiKey": "tu-clave-aqui",
+    "Endpoint": "",
+    "Proyecto": "",
+    "Region": "",
+    "UsarApiResponses": false,
+    "MaxTokensSalida": 2048
+  },
+  "Embeddings": {
+    "Modelo": "nombre-del-modelo-de-embeddings"
+  }
+}
